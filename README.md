@@ -22,11 +22,9 @@ The solver models two-dimensional (**Plane Strain** and **Plane Stress**) elasti
 
 1. **2D Initial-Stress Elastoplastic BEM Formulation**:
    - Solves the Somigliana boundary and interior displacement/stress integral equations coupled with domain integrals of the initial plastic stress tensor $`\sigma_{ij}^p`$:
-
-     ```math
-     \mathbf{A}_b \Delta \mathbf{X}_b = \mathbf{E}_b \Delta \boldsymbol{\sigma}^p, \quad \Delta \mathbf{u}_{\text{int}} = \mathbf{A}_u \Delta \mathbf{X}_b + \mathbf{E}_u \Delta \boldsymbol{\sigma}^p, \quad \Delta \boldsymbol{\sigma}^e = \mathbf{A}_\sigma \Delta \mathbf{X}_b + \mathbf{E}_\sigma \Delta \boldsymbol{\sigma}^p
-     ```
-
+     - Boundary equation: $`\mathbf{A}_b \Delta \mathbf{X}_b = \mathbf{E}_b \Delta \boldsymbol{\sigma}^p`$
+     - Interior displacement equation: $`\Delta \mathbf{u}_{\text{int}} = \mathbf{A}_u \Delta \mathbf{X}_b + \mathbf{E}_u \Delta \boldsymbol{\sigma}^p`$
+     - Interior and boundary stress equation: $`\Delta \boldsymbol{\sigma}^e = \mathbf{A}_\sigma \Delta \mathbf{X}_b + \mathbf{E}_\sigma \Delta \boldsymbol{\sigma}^p`$
    - Eliminates boundary unknowns in memory via $`\mathbf{A}_c = \mathbf{A}_b^{-1} \mathbf{E}_b`$ (`SLNPD_MULTI` using LAPACK `DGESV`), forming the coupled plastic influence matrices $`\mathbf{E}_{ui} = \mathbf{E}_u + \mathbf{A}_u \mathbf{A}_c`$ and $`\mathbf{E} = \mathbf{E}_\sigma + \mathbf{A}_\sigma \mathbf{A}_c`$.
    - Supports **Plane Strain (`NSIG = 4`)** and **Plane Stress (`NSIG = 3`)**.
 
@@ -134,7 +132,7 @@ This compiles `data_mod.f90`, `io_mod.f90`, `solver_mod.f90`, `assembly_mod.f90`
 For a quarter thick-walled cylinder ($`a = 1.0\text{ m}`$, $`b = 1.5\text{ m}`$, $`E = 70\text{ GPa}`$, $`\nu = 0.3`$) subjected to internal pressure $`P = 10.0\text{ Pa}`$ in **Plane Strain (`NSIG = 4`)** with a **von Mises** yield stress $`\sigma_Y = 24.0\text{ Pa}`$ (`NCRIT = 2`, elastic–perfectly plastic):
 
 - **Analytical Elastic–Plastic Interface Radius**: $`c = 1.2015\text{ m}`$
-- **Convergence**: 18 load increments, converging in 3 iterations per increment ($`\text{RERR} < 10^{-6} < \text{TOLER} = 10^{-5}`$)
+- **Convergence**: 18 load increments, converging in 3 iterations per increment ($`\text{RERR} \lt 10^{-6} \lt \text{TOLER} = 10^{-5}`$)
 
 | Field Quantity | Global Relative $`L_2`$ Error (559 Nodes) |
 | :--- | :---: |
